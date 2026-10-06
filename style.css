@@ -222,3 +222,43 @@ footer {
     padding: 0 20px;     
     line-height: 1.6;    
 }
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    /* Stack the album rows vertically, image on top */
+    .album-row {
+        flex-direction: column-reverse;
+        gap: 15px;
+    }
+
+    /* Reduce spacing so it fits neatly on a narrow screen */
+    #gallery {
+        padding: 20px 15px; 
+    }
+
+    .album-list {
+        gap: 50px; 
+    }
+
+    /* Scale down the massive fonts */
+    .album-row-title {
+        font-size: 2rem;
+    }
+
+    /* Adjust the individual album photo grids to a single column */
+    .photo-grid {
+        grid-template-columns: 1fr; 
+        padding: 10px;
+    }
+    
+    /* Make the blog text flow naturally above the photos instead of staying sticky */
+    .album-layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .album-blog {
+        position: static;
+        max-width: 100%;
+    }
+}
