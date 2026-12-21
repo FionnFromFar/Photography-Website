@@ -1,42 +1,33 @@
 // Wait for the entire website to load before running the script
 document.addEventListener('DOMContentLoaded', () => {
-    
-    const cycleImages = document.querySelectorAll('.cycle-img');
-    
-    cycleImages.forEach(img => {
-        const folder = img.getAttribute('data-folder');
-        const totalPhotos = parseInt(img.getAttribute('data-count'));
-        let currentPhoto = 1;
-        let hoverInterval; 
+    document.querySelectorAll('.album-row-link').forEach((card) => {
+        const img = card.querySelector('.cycle-img');
+        if (!img) return;
 
-        // Function to start the photo cycle
-        const startCycle = () => {
-            clearInterval(hoverInterval); // Prevent duplicate timers
-            hoverInterval = setInterval(() => {
-                currentPhoto++;
-                if (currentPhoto > totalPhotos) {
-                    currentPhoto = 1;
-                }
-                img.src = `${folder}${currentPhoto}.jpg`; 
-            }, 1200);
+        const folder = img.dataset.folder;
+        const total = parseInt(img.dataset.count, 10) || 1;
+        const ext = img.dataset.ext || 'jpg';
+        let current = 1;
+        let timer = null;
+
+        const start = () => {
+            clearInterval(timer);
+            timer = setInterval(() => {
+                current = current >= total ? 1 : current + 1;
+                img.src = `${folder}${current}.${ext}`;
+            }, 900);
         };
 
-        // Function to stop and reset the photo cycle
-        const stopCycle = () => {
-            clearInterval(hoverInterval);
-            currentPhoto = 1; 
-            img.src = `${folder}1.jpg`; 
+        const stop = () => {
+            clearInterval(timer);
+            current = 1;
+            img.src = `${folder}1.${ext}`;
         };
 
-        // Desktop triggers
-        img.addEventListener('mouseenter', startCycle);
-        img.addEventListener('mouseleave', stopCycle);
-        
-        // Mobile phone triggers (press and hold)
-        // {passive: true} ensures scrolling isn't blocked by the touch event
-        img.addEventListener('touchstart', startCycle, {passive: true});
-        img.addEventListener('touchend', stopCycle);
-        img.addEventListener('touchcancel', stopCycle); 
+        card.addEventListener('mouseenter', start);
+        card.addEventListener('mouseleave', stop);
+        card.addEventListener('touchstart', start, { passive: true });
+        card.addEventListener('touchend', stop);
+        card.addEventListener('touchcancel', stop);
     });
-    
 });
