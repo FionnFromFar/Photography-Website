@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (currentPhoto > totalPhotos) {
                     currentPhoto = 1;
                 }
-                img.src = `${folder}${currentPhoto}.JPG`; 
+                img.src = `${folder}${currentPhoto}.jpg`; 
             }, 1200);
         };
 
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const stopCycle = () => {
             clearInterval(hoverInterval);
             currentPhoto = 1; 
-            img.src = `${folder}1.JPG`; 
+            img.src = `${folder}1.jpg`; 
         };
 
         // Desktop triggers
