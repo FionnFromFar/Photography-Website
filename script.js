@@ -1,4 +1,3 @@
-// Wait for the entire website to load before running the script
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.album-row-link').forEach((card) => {
         const img = card.querySelector('.cycle-img');
